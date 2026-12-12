@@ -92,3 +92,11 @@ bump `attempt` in the config (new keys) or delete the mission row.
 Receipts carry no key, so matching uses: receipt seq after the send, the action kind's words (and
 commodity / assembly / node) in the summary, then FIFO; equal-score ties are recorded in
 `intents.match_note`, and receipts from actions sent by anyone else are logged in `receipts_seen`.
+
+## Debris monitor, advisor and onboard guard
+
+See `debris/README_FOR_LEA.md`. `python -m debris.monitor` (free GET /v1/catalog every 4 ticks into
+`data/debris.db`, alerts in `logs/debris_alerts.log`), `python -m debris.advisor --assembly <id>`
+(safer nodes + `launch_transit` JSON, sends nothing), `site_sw/debris_guard.py` (generic evade +
+repair step_site), `site_sw/powersat_v2.py` (powersat_v1 + guard), `python -m debris.site_actions`
+(prints upload/bind/test-stand bodies), `python -m tests.test_debris` (offline).
